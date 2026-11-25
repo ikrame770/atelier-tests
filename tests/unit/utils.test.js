@@ -4,7 +4,7 @@ const { genererToken, classer } = require('../../src/utils');
             [20, 'parfait'],
             [12, 'admis'],
             [10, 'admis'],
-            //[9, 'refusé'],
+            [9, 'refusé'],
         ])('note %i donne %s', (note, attendu) => {
             expect(classer(note)).toBe(attendu);
         });
