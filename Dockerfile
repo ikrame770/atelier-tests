@@ -6,6 +6,8 @@ RUN npm ci --omit=dev
 
 # --- étape 2 : image finale minimale
 FROM node:22-alpine
+# npm n'est pas nécessaire à l'exécution et embarque ses propres paquets
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
